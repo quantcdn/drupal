@@ -2,6 +2,8 @@
 
 namespace Drupal\quant\Plugin\Quant\Metadata;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\quant\Attribute\Metadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -10,13 +12,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Handle the published metadata.
- *
- * @Metadata(
- *  id = "proxy_override",
- *  label = @Translation("Proxy override"),
- *  description = @Translation("")
- * )
  */
+#[Metadata(
+  id: 'proxy_override',
+  label: new TranslatableMarkup('Proxy override'),
+)]
 class ProxyOverride extends MetadataBase implements ContainerFactoryPluginInterface {
 
   /**

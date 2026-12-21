@@ -2,18 +2,18 @@
 
 namespace Drupal\quant\Plugin\Quant\Metadata;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\quant\Attribute\Metadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\quant\Plugin\MetadataBase;
 
 /**
  * Handle the transitions metadata.
- *
- * @Metadata(
- *  id = "transition_revision",
- *  label = @Translation("Transitions"),
- *  description = @Translation("")
- * )
  */
+#[Metadata(
+  id: 'transition_revision',
+  label: new TranslatableMarkup('Transitions'),
+)]
 class TransitionRevision extends MetadataBase {
 
   /**

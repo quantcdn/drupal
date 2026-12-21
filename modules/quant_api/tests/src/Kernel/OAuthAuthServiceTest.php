@@ -2,19 +2,20 @@
 
 namespace Drupal\Tests\quant_api\Kernel;
 
-use Drupal\quant_api\Http\EndpointUserInfoMiddleware;
-use Drupal\quant_api\Credentials;
-use GuzzleHttp\Promise\Create;
-use Drupal\quant_api\Http\UnauthorizedResyncMiddleware;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\quant_api\Credentials;
+use Drupal\quant_api\Http\EndpointUserInfoMiddleware;
+use Drupal\quant_api\Http\UnauthorizedResyncMiddleware;
 use Drupal\quant_api\OAuth\AuthService;
 use Drupal\quant_api\OAuth\OAuthTokenStore;
 use Drupal\quant_api\OAuth\Platform;
+use Drupal\quant_api\Severity;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
+use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -453,7 +454,7 @@ class OAuthAuthServiceTest extends KernelTestBase {
 
     \Drupal::moduleHandler()->loadInclude('quant_api', 'install');
     $requirements = quant_api_requirements('runtime');
-    $this->assertSame(REQUIREMENT_ERROR, $requirements['quant_api_copied_site']['severity']);
+    $this->assertSame(Severity::get('Error'), $requirements['quant_api_copied_site']['severity']);
 
     $credentials->confirmSameSite();
     $this->assertSame([], $credentials->copyDifferences());

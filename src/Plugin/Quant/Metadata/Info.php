@@ -2,6 +2,8 @@
 
 namespace Drupal\quant\Plugin\Quant\Metadata;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\quant\Attribute\Metadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -12,13 +14,12 @@ use Drupal\Core\Utility\Token;
 
 /**
  * Handle the general info metadata.
- *
- * @Metadata(
- *  id = "info",
- *  label = @Translation("Info"),
- *  description = @Translation("Metadata information about the exported entity")
- * )
  */
+#[Metadata(
+  id: 'info',
+  label: new TranslatableMarkup('Info'),
+  description: new TranslatableMarkup('Metadata information about the exported entity'),
+)]
 class Info extends MetadataBase implements ContainerFactoryPluginInterface {
 
   use StringTranslationTrait;

@@ -7,6 +7,7 @@ use Drupal\quant\Event\QuantEvent;
 use Drupal\quant\Event\QuantRedirectEvent;
 use Drupal\quant_api\Client\QuantClientInterface;
 use Drupal\quant_api\PushFailures;
+use Drupal\quant_api\Severity;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\Request;
@@ -104,7 +105,7 @@ class PushFailureTest extends KernelTestBase {
     \Drupal::moduleHandler()->loadInclude('quant_api', 'install');
     $requirements = quant_api_requirements('runtime');
     $this->assertArrayHasKey('quant_api_push_failures', $requirements);
-    $this->assertSame(REQUIREMENT_WARNING, $requirements['quant_api_push_failures']['severity']);
+    $this->assertSame(Severity::get('Warning'), $requirements['quant_api_push_failures']['severity']);
     $items = implode(' ', array_map('strval', $requirements['quant_api_push_failures']['description']['list']['#items']));
     $this->assertStringContainsString('/news/a (publish, Quant answered 503', $items);
 

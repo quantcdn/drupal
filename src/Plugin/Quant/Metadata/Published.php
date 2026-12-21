@@ -2,6 +2,8 @@
 
 namespace Drupal\quant\Plugin\Quant\Metadata;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\quant\Attribute\Metadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -10,13 +12,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Handle the published metadata.
- *
- * @Metadata(
- *  id = "published",
- *  label = @Translation("Published"),
- *  description = @Translation("")
- * )
  */
+#[Metadata(
+  id: 'published',
+  label: new TranslatableMarkup('Published'),
+)]
 class Published extends MetadataBase implements ContainerFactoryPluginInterface {
 
   /**

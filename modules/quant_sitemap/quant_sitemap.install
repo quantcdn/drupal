@@ -5,6 +5,8 @@
  * Install hooks for quant_sitemap.
  */
 
+use Drupal\quant_api\Severity;
+
 /**
  * Implements hook_requirements().
  */
@@ -18,7 +20,7 @@ function quant_sitemap_requirements($phase) {
 
   $requirements['quant_sitemap'] = [
     'title' => t('Quant Sitemap'),
-    'severity' => $available ? REQUIREMENT_OK : REQUIREMENT_WARNING,
+    'severity' => Severity::get($available ? 'OK' : 'Warning'),
     'description' => $reason,
   ];
 

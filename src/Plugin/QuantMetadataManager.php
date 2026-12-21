@@ -5,6 +5,7 @@ namespace Drupal\quant\Plugin;
 use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
+use Drupal\quant\Attribute\Metadata;
 use Drupal\quant\Form\MetadataConfigForm;
 
 /**
@@ -21,6 +22,7 @@ class QuantMetadataManager extends DefaultPluginManager {
       $namespaces,
       $module_handler,
       'Drupal\quant\Plugin\MetadataInterface',
+      Metadata::class,
       'Drupal\quant\Annotation\Metadata'
     );
     $this->alterInfo('quant_metadata_info');

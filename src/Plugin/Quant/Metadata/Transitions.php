@@ -2,6 +2,8 @@
 
 namespace Drupal\quant\Plugin\Quant\Metadata;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\quant\Attribute\Metadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -10,13 +12,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Handle the transitions metadata.
- *
- * @Metadata(
- *  id = "transitions",
- *  label = @Translation("Transitions"),
- *  description = @Translation("")
- * )
  */
+#[Metadata(
+  id: 'transitions',
+  label: new TranslatableMarkup('Transitions'),
+)]
 class Transitions extends MetadataBase implements ContainerFactoryPluginInterface {
 
   /**

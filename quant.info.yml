@@ -3,9 +3,11 @@ description: Quant content export
 package: Quant
 
 type: module
-core_version_requirement: ^11
+core_version_requirement: ^11 || ^12
 configure: quant.config
 dependencies:
+  - drupal:file
+  - drupal:node
   - drupal:taxonomy
   - drupal:views
   - quantcdn:quant_api
