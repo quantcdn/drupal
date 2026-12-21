@@ -2,6 +2,8 @@
 
 namespace Drupal\quant\Plugin\Quant\Metadata;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\quant\Attribute\Metadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -10,13 +12,12 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Handle the revisions metadata.
- *
- * @Metadata(
- *  id = "published_revision",
- *  label = @Translation("Revisions"),
- *  description = @Translation("")
- * )
  */
+#[Metadata(
+  id: 'published_revision',
+  label: new TranslatableMarkup('Revisions'),
+  description: new TranslatableMarkup(''),
+)]
 class PublishedRevision extends MetadataBase implements ContainerFactoryPluginInterface {
 
   /**

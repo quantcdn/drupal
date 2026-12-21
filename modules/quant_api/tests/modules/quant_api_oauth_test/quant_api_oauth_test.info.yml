@@ -3,6 +3,6 @@ description: 'A fake Quant dashboard and content API for the Log in to Quant tes
 type: module
 package: Testing
 hidden: true
-core_version_requirement: ^11
+core_version_requirement: ^11 || ^12
 dependencies:
   - quantcdn:quant_api

@@ -3,6 +3,6 @@ description: 'A fake Quant content API with search enabled, for the search page 
 type: module
 package: Testing
 hidden: true
-core_version_requirement: ^11
+core_version_requirement: ^11 || ^12
 dependencies:
   - quantcdn:quant_search
