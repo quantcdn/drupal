@@ -16,7 +16,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[Metadata(
   id: 'published_revision',
   label: new TranslatableMarkup('Revisions'),
-  description: new TranslatableMarkup(''),
 )]
 class PublishedRevision extends MetadataBase implements ContainerFactoryPluginInterface {
 

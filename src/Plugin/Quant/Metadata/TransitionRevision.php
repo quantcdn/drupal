@@ -13,7 +13,6 @@ use Drupal\quant\Plugin\MetadataBase;
 #[Metadata(
   id: 'transition_revision',
   label: new TranslatableMarkup('Transitions'),
-  description: new TranslatableMarkup(''),
 )]
 class TransitionRevision extends MetadataBase {
 

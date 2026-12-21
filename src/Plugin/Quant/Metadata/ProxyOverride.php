@@ -16,7 +16,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[Metadata(
   id: 'proxy_override',
   label: new TranslatableMarkup('Proxy override'),
-  description: new TranslatableMarkup(''),
 )]
 class ProxyOverride extends MetadataBase implements ContainerFactoryPluginInterface {
 

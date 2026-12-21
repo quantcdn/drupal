@@ -16,7 +16,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[Metadata(
   id: 'transitions',
   label: new TranslatableMarkup('Transitions'),
-  description: new TranslatableMarkup(''),
 )]
 class Transitions extends MetadataBase implements ContainerFactoryPluginInterface {
 
