@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Url;
+use Drupal\quant_api\Severity;
 use Drupal\quant_api\OAuth\Platform;
 
 /**
@@ -32,7 +33,7 @@ function quant_api_requirements($phase) {
         'description' => t('Content still publishes. Log in to Quant again on the <a href=":url">Quant API settings page</a> to keep the connection current.', [
           ':url' => Url::fromRoute('quant_api.settings_form')->toString(),
         ]),
-        'severity' => REQUIREMENT_WARNING,
+        'severity' => Severity::get('Warning'),
       ],
     ];
   }
@@ -44,7 +45,7 @@ function quant_api_requirements($phase) {
         '@components' => implode(', ', $credentials->copyDifferences()),
         ':url' => Url::fromRoute('quant_api.settings_form')->toString(),
       ]),
-      'severity' => REQUIREMENT_ERROR,
+      'severity' => Severity::get('Error'),
     ],
   ];
 }
@@ -75,7 +76,7 @@ function _quant_api_push_failure_requirements(): array {
         'list' => $list,
         'help' => ['#markup' => t('These pages are not up to date on the static site. After Quant is back, save each page again or run a seed. An entry goes away when its page is pushed.')],
       ],
-      'severity' => REQUIREMENT_WARNING,
+      'severity' => Severity::get('Warning'),
     ],
   ];
 }

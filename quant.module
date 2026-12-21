@@ -564,25 +564,20 @@ function quant_modules_uninstalled($modules) {
  *   The path alias.
  */
 function quant_path_alias_presave(EntityInterface $pathAlias) {
-  if (!$pathAlias || !$pathAlias->original) {
+  // Drupal 12 removed the "original" property; getOriginal() exists from
+  // Drupal 11.2.
+  $original = method_exists($pathAlias, 'getOriginal') ? $pathAlias->getOriginal() : ($pathAlias->original ?? NULL);
+  if (!$original) {
     return;
   }
 
-  // Original path alias.
-  $original_path = $pathAlias->original->get('path')->value;
-  $original_alias = $pathAlias->original->get('alias')->value;
-  $original_langcode = $pathAlias->original->get('langcode')->value;
-
-  // Current path alias.
-  $path = $pathAlias->get('path')->value;
-  $alias = $pathAlias->get('alias')->value;
-  $langcode = $pathAlias->get('langcode')->value;
-
   // Unpublish the original alias if it changed, and send a 301 from it to
   // the new alias so links and search results to the old URL keep working.
-  if ($original_path == $path && $langcode == $original_langcode && $original_alias != $alias) {
-    Seed::unpublishPathAlias($pathAlias->original);
-    Seed::redirectChangedAlias($pathAlias->original, $pathAlias);
+  $samePath = $original->get('path')->value == $pathAlias->get('path')->value;
+  $sameLanguage = $original->get('langcode')->value == $pathAlias->get('langcode')->value;
+  if ($samePath && $sameLanguage && $original->get('alias')->value != $pathAlias->get('alias')->value) {
+    Seed::unpublishPathAlias($original);
+    Seed::redirectChangedAlias($original, $pathAlias);
   }
 }
 

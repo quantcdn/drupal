@@ -97,8 +97,11 @@ class Seed {
 
     // If the source path has changed, unpublish the old path as the redirect
     // from that path no longer works in Drupal.
-    if (!$redirect->isNew()) {
-      $originalSource = $redirect->original->getSourcePathWithQuery();
+    // Drupal 12 removed the "original" property; getOriginal() exists from
+    // Drupal 11.2.
+    $original = method_exists($redirect, 'getOriginal') ? $redirect->getOriginal() : ($redirect->original ?? NULL);
+    if (!$redirect->isNew() && $original) {
+      $originalSource = $original->getSourcePathWithQuery();
       if ($originalSource && $originalSource != $redirect->getSourcePathWithQuery()) {
         Utility::unpublishUrl($originalSource, 'Unpublished redirect');
       }

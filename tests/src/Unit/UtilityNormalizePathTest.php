@@ -4,6 +4,7 @@ namespace Drupal\Tests\quant\Unit;
 
 use Drupal\quant\Utility;
 use Drupal\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Ensures malformed paths cannot reach the API.
@@ -67,9 +68,9 @@ class UtilityNormalizePathTest extends UnitTestCase {
   /**
    * Repeated slashes collapse, without disturbing the query string.
    *
-   * @dataProvider pathProvider
    * @covers ::normalizePath
    */
+  #[DataProvider('pathProvider')]
   public function testNormalizePath(string $input, string $expected) {
     $this->assertEquals($expected, Utility::normalizePath($input));
   }

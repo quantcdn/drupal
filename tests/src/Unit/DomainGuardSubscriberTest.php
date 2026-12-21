@@ -49,10 +49,8 @@ class DomainGuardSubscriberTest extends UnitTestCase {
     );
 
     // loadByHostname() belongs to the Domain module's storage handler, which
-    // is not present here, so it is added to the double explicitly.
-    $storage = $this->getMockBuilder(EntityStorageInterface::class)
-      ->addMethods(['loadByHostname'])
-      ->getMockForAbstractClass();
+    // is not present here, so the double uses an interface that declares it.
+    $storage = $this->createMock(DomainStorageDoubleInterface::class);
 
     $storage->method('loadMultiple')->willReturn($domains);
     $storage->method('loadByHostname')->willReturnCallback(
@@ -277,5 +275,17 @@ class DomainGuardSubscriberTest extends UnitTestCase {
 
     $this->assertTrue($event->isPropagationStopped());
   }
+
+}
+
+/**
+ * The Domain module's storage handler, as far as the guard uses it.
+ */
+interface DomainStorageDoubleInterface extends EntityStorageInterface {
+
+  /**
+   * Loads the domain record that serves a host name.
+   */
+  public function loadByHostname($hostname);
 
 }

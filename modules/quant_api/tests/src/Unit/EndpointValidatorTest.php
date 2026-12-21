@@ -4,6 +4,7 @@ namespace Drupal\Tests\quant_api\Unit;
 
 use Drupal\Tests\UnitTestCase;
 use Drupal\quant_api\EndpointValidator;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Tests the API endpoint validation.
@@ -31,9 +32,8 @@ class EndpointValidatorTest extends UnitTestCase {
 
   /**
    * Each endpoint gets the expected validation result.
-   *
-   * @dataProvider endpoints
    */
+  #[DataProvider('endpoints')]
   public function testValidate($endpoint, $expected) {
     $this->assertSame($expected, EndpointValidator::validate($endpoint));
   }
